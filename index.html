@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Babideal - Réseau social</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <script src="affichage.js" defer></script>
+    <script src="données.js" defer></script>
+    <script src="stockages.js" defer></script>
+</head>
+
+<body>
+
+<!-- BOÎTE DE DIALOGUE -->
+
+<div class="modal-overlay" id="identityModal">
+
+    <div class="modal-box">
+
+        <h2>Bienvenue sur Babideal !</h2>
+        <p>Là où les idées circulent.</p>
+
+        <form id="identityForm">
+
+            <label for="userName">Nom complet</label>
+            <input
+                type="text"
+                id="userName"
+                placeholder="Entrez votre nom"
+                required
+            >
+
+            <label for="userEmail">Adresse e-mail</label>
+            <input
+                type="email"
+                id="userEmail"
+                placeholder="exemple@gmail.com"
+                required
+            >
+
+            <button type="submit">Accéder à Babideal</button>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- APPLICATION -->
+<div class="container">
+
+    <!-- BARRE LATÉRALE -->
+    <aside class="sidebar" id="sidebar">
+
+        <h2 class="logo"><span>B</span></h2>
+
+        <h4>Menu</h4>
+
+        <nav>
+            <a class="active" href="#"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M3,11V3h8v8H3ZM3,21V13h8v8H3ZM13,11V3h8v8H13Zm0,10V13h8v8H13ZM5,9H9V5H5V9ZM15,9h4V5H15V9Zm0,10h4V15H15v4ZM5,19H9V15H5v4ZM15,9Zm0,6ZM9,15ZM9,9Z"/></svg></span> Newsfeed</a>
+            <a href="#"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M3,20V5Q3,4.17 3.59,3.59T5,3H17q0.82,0 1.41,0.59T19,5v5.07q-0.25-0.05-0.5-0.06T18,10t-0.5,0.01T17,10.07V5H5V15h7.08q-0.05,0.25-0.06,0.5T12,16t0.01,0.5T12.08,17H6L3,20ZM7,9h8V7H7V9Zm0,4h5V11H7v2Zm10,7V17H14V15h3V12h2v3h3v2H19v3H17ZM5,15V5v5.07q0,1.25 0,2.46T5,15Z"/></svg></span> Messages</a>
+            <a href="#"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M18,14V11H15V9h3V6h2V9h3v2H20v3H18ZM6.18,10.83Q5,9.65 5,8T6.18,5.18T9,4t2.83,1.18T13,8t-1.17,2.82T9,12T6.18,10.83ZM1,20V17.2q0-0.85 0.44-1.56q0.44-0.71 1.16-1.09q1.55-0.78 3.15-1.16T9,13t3.25,0.39t3.15,1.16q0.72,0.38 1.16,1.09T17,17.2V20H1Zm2-2H15V17.2q0-0.27-0.14-0.5q-0.14-0.22-0.36-0.35q-1.35-0.68-2.72-1.01T9,15T6.23,15.34T3.5,16.35Q3.28,16.48 3.14,16.7Q3,16.93 3,17.2V18Zm7.41-8.59Q11,8.82 11,8T10.41,6.59T9,6Q8.18,6 7.59,6.59Q7,7.18 7,8T7.59,9.41T9,10q0.83,0 1.41-0.59ZM9,8ZM9,18Z"/></svg></span> Friends</a>
+            <a href="#"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9,16q0.83,0 1.41-0.59T11,14t-0.59-1.41T9,12q-0.82,0-1.41,0.59Q7,13.18 7,14t0.59,1.41T9,16Zm7.41-0.59Q17,14.83 17,14t-0.59-1.41T15,12t-1.41,0.59Q13,13.18 13,14t0.59,1.41T15,16t1.41-0.59Zm-3-5Q14,9.82 14,9q0-0.83-0.59-1.41T12,7T10.59,7.59T10,9q0,0.82 0.59,1.41T12,11t1.41-0.59ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z"/></svg></span> Communities</a>
+            <a href="#"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12.73,17.27Q12,16.55 12,15.5t0.73-1.78T14.5,13t1.78,0.72T17,15.5t-0.72,1.77T14.5,18t-1.77-0.73ZM5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Z"/></svg></span> Events</a>
+            <a href="#"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M15.09,19.16Q14,18.08 14,16.5t1.09-2.66t2.66-1.09t2.66,1.09q1.09,1.09 1.09,2.66t-1.09,2.66t-2.66,1.09q-1.57,0-2.66-1.09Zm3.9-1.43q0.51-0.51 0.51-1.24q0-0.72-0.51-1.24t-1.24-0.51q-0.72,0-1.24,0.51Q16,15.78 16,16.5t0.51,1.24q0.51,0.51 1.24,0.51q0.73,0 1.24-0.51ZM4,17.5v-2h8v2H4ZM3.59,10.16Q2.5,9.07 2.5,7.5T3.59,4.84T6.25,3.75T8.91,4.84Q10,5.93 10,7.5T8.91,10.16q-1.09,1.09-2.66,1.09T3.59,10.16Zm3.9-1.43Q8,8.23 8,7.5Q8,6.77 7.49,6.26T6.25,5.75T5.01,6.26T4.5,7.5T5.01,8.74T6.25,9.25T7.49,8.74ZM12,8.5v-2h8v2H12Zm5.75,8Zm-11.5-9Z"/></svg></span> Pages</a>
+            <a href="#"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M7.18,10.83Q6,9.65 6,8T7.18,5.18T10,4t2.83,1.18T14,8t-1.17,2.82T10,12T7.18,10.83ZM2,20V17.2q0-0.82 0.43-1.55t1.17-1.1q1.27-0.65 2.88-1.1T10,13q0.2,0 0.35,0t0.3,0.05q-0.2,0.45-0.34,0.94Q10.18,14.48 10.1,15H10q-1.78,0-3.19,0.45T4.5,16.35Q4.28,16.48 4.14,16.7Q4,16.93 4,17.2V18h6.3q0.15,0.52 0.4,1.04T11.25,20H2Zm14,1l-0.3-1.5q-0.3-0.13-0.56-0.26T14.6,18.9l-1.45,0.45l-1-1.7l1.15-1Q13.25,16.3 13.25,16t0.05-0.65l-1.15-1l1-1.7L14.6,13.1q0.27-0.2 0.54-0.34T15.7,12.5L16,11h2l0.3,1.5q0.3,0.13 0.56,0.27q0.26,0.15 0.54,0.38l1.45-0.5l1,1.75l-1.15,1q0.05,0.3 0.05,0.62T20.7,16.65l1.15,1l-1,1.7L19.4,18.9q-0.28,0.2-0.54,0.34T18.3,19.5L18,21H16Zm2.41-3.59Q19,16.83 19,16t-0.59-1.41T17,14t-1.41,0.59T15,16t0.59,1.41T17,18t1.41-0.59Zm-7-8Q12,8.82 12,8T11.41,6.59T10,6Q9.18,6 8.59,6.59Q8,7.18 8,8T8.59,9.41T10,10t1.41-0.59ZM10,8Zm0.3,10Z"/></svg></span> Manage apps</a>
+        </nav>
+
+        <h4>Shortcuts</h4>
+
+        <nav>
+            <a href="https://www.instagram.com/"><span><img src="image/in.jpeg" width="100px" height="100px" alt=""></span>Instagram</a>
+            <a href="https://web.facebook.com/?locale=fr_FR&_rdc=1&_rdr#"><span><img src="image/f.jpeg" width="100px" height="100px" alt=""></span> facebook</a>
+            <a href="https://www.fnac.com/PC-Gaming/shi302403/w-4"><span><img src="image/g.jpeg" width="100px" height="100px" alt=""></span>Gaming</a>
+        </nav>
+
+        <h4>Friend requests</h4>
+
+        <div class="request">
+            <img src="image/_ (10).jpeg" width="100px" height="100px" alt="">
+            <span>Daniel</span>
+             <button aria-label="Accepter"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.7,18L1.05,12.35l1.43-1.4L6.73,15.2l1.4,1.4L6.7,18Zm5.65,0L6.7,12.35l1.4-1.43l4.25,4.25l9.2-9.2l1.4,1.43L12.35,18Zm0-5.65l-1.43-1.4L15.88,6L17.3,7.4l-4.95,4.95Z"/></svg></span></button>
+            <button aria-label="Refuser"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg></span></button>
+        </div>
+
+        <div class="request">
+            <img src="image/19.jpeg" width="100px" height="100px" alt="">
+            <span>Maguy</span>
+            <button aria-label="Accepter"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.7,18L1.05,12.35l1.43-1.4L6.73,15.2l1.4,1.4L6.7,18Zm5.65,0L6.7,12.35l1.4-1.43l4.25,4.25l9.2-9.2l1.4,1.43L12.35,18Zm0-5.65l-1.43-1.4L15.88,6L17.3,7.4l-4.95,4.95Z"/></svg></span></button>
+            <button aria-label="Refuser"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg></span></button>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Ouvrir le menu">☰</button>
+
+            <nav class="top-menu">
+                <a class="active" href="#">Posts</a>
+                <a href="#">Photos</a>
+                <a href="#">Video</a>
+                <a href="#">Communities</a>
+                <a href="#">Favourites</a>
+                <a href="#">Recommendations</a>
+            </nav>
+
+           
+        </header>
+
+        <!-- FIL D'ACTUALITÉ -->
+        <section class="feed" id="feed">
+
+            <!-- FORMULAIRE DE PUBLICATION -->
+            <form class="publication" id="postForm">
+
+                <img src="image/_ (10).jpeg" width="100px" height="100px" alt="Profil">
+
+                <label for="postText" class="sr-only">
+                    Votre publication
+                </label>
+
+                <input
+                    type="text"
+                    id="postText"
+                    maxlength="280"
+                    placeholder="Quoi de neuf ?"
+                    required
+                >
+
+                <span id="charCount">0/280</span>
+
+                <button type="submit">Publier</button>
+
+            </form>
+
+
+            <!-- PUBLICATION dév -->
+            <article class="post">
+
+                <div class="post-header">
+
+                    <div class="tesla">dév web</div>
+
+                    <div class="author">
+                        <h3>dévelopeur</h3>
+                        <small>8:15 PM, yesterday</small>
+                    </div>
+
+                    <button class="dots" aria-label="Options">•••</button>
+
+                </div>
+
+                <p>
+                    le développement web est un metier passion, sans célà la magie ne peut pas s'operer.
+                </p>
+
+                <div class="post-images">
+
+                    <img
+                        src="image/89.jpeg"
+                        alt="votre machine "
+                    >
+
+                    <img src="image/_ (8).jpeg" alt="">
+
+                    <img src="image/_ (9).jpeg" alt="">
+
+                </div>
+
+                <div class="actions">
+
+                    <button class="like">
+                        ♥️ <span>0</span>
+                    </button>
+
+                    <button class="comment">
+                        ▢ <span>0</span>
+                    </button>
+
+                    <button class="share">
+                        ➦ <span>0</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- PUBLICATION GEORGE -->
+            <article class="post">
+
+                <div class="post-header">
+
+                    <img
+                        class="avatar"
+                        src="image/Start Digital Marketing With Simple Daily Steps.jpeg"
+                        alt="George"
+                    >
+
+                    <div class="author">
+                        <h3>George</h3>
+                        <small>11:20 AM, yesterday</small>
+                    </div>
+
+                    <button class="dots" aria-label="Options">•••</button>
+
+                </div>
+
+                <p>
+                    chaque développeur a commencé par ne rien comprendre.la régularité fait la différence.
+                </p>
+                <img
+                    class="wide-photo"
+                    src="image/stock image I generated.jpeg"
+                    alt="Paysage naturel"
+                >
+
+                <div class="actions">
+
+                    <button class="like">
+                        ♥️ <span>0</span>
+                    </button>
+
+                    <button class="comment">
+                        ▢ <span>0</span>
+                    </button>
+
+                    <button class="share">
+                        ➦ <span>0</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+            <p class="empty-message" id="emptyMessage">
+                Aucune publication trouvée.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- COLONNE DROITE -->
+    <aside class="right-sidebar">
+
+        <section>
+
+            <h3>Stories</h3>
+
+            <div class="stories">
+
+                <button class="add-story">+</button>
+
+                <img src="image/08.jpeg" alt="Story">
+                <img src="image/09.jpeg" alt="Story">
+                <img src="image/10.jpeg" alt="Story">
+
+            </div>
+
+        </section>
+
+
+        <section>
+
+            <h3>Recently Viewed</h3>
+
+            <div class="recent">
+                <img src="image/01.jpeg" alt="image1">
+                <img src="image/02.jpeg" alt="image2">
+                <img src="image/03.jpeg" alt="image3">
+                <img src="image/04.jpeg" alt="image4">
+
+            </div>
+
+        </section>
+
+
+        <section>
+
+            <h3>Chat</h3>
+
+            <div class="chat-person">
+                <img src="image/05.jpeg" alt="">
+                <span>Mohit Jain</span>
+                <i></i>
+            </div>
+
+            <div class="chat-person">
+                <img src="image/06.jpeg" alt="">
+                <span>Yash Chopra</span>
+                <i></i>
+            </div>
+
+            <div class="chat-person">
+                <img src="image/07.jpeg" alt="">
+                <span>Jon Rettinger</span>
+                <i></i>
+            </div>
+
+            <div class="chat-person">
+                <img src="image/012.jpeg" alt="">
+                <span>Saurav Gupta</span>
+                <i></i>
+            </div>
+
+            <!-- RECHERCHE -->
+        <div class="search-container">
+
+            <span>⌕</span>
+
+            <label for="search" class="sr-only">
+            </label>
+
+            <input
+                type="search"
+                id="search"
+                placeholder="Rechercher une publication..."
+            >
+
+            <button id="clearSearch" type="button"
+                aria-label="Effacer la recherche">×</button>
+
+        </div>
+
+
+        </section>
+
+    </aside>
+
+</div>
+
+
+
+<!-- LECTEUR MUSICAL -->
+<footer class="music-player">
+
+    <div class="music-user">
+        <img src="image/daniel.jpg" alt="">
+        <span>Daniel<small>ce toi !</small></span>
+    </div>
+    
+    <div class="music-controls">
+        <audio src="image/Post Malone, Swae Lee - Sunflower (Spider-Man Into the Spider-Verse).mp3" controls></audio>
+        
+    </div>
+
+    <div class="music-track">
+        <strong>Lose yourself</strong>
+        <small>Music</small>
+    </div>
+
+</footer>
+
+</body>
+</html>
